@@ -149,6 +149,8 @@ struct PersonView: View {
 }
 ```
 
+There are optional variants of every content model property.
+
 ## Creation and Caching
 
 Content models are returned by `ApiClient` methods. When `ApiClient.getPerson` is called, a `Person3` instance is returned. All content models are cached, just like `ApiClient` is. This means that if you call `getPerson` and the correct `Person3` already exists in memory, the existing `Person3` will be returned rather than a new one being created.
