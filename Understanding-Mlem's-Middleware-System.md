@@ -162,3 +162,17 @@ Some content models have methods which mutate their values. For example, `Post2`
 ## Other protocols
 
 Their are some additional protocols that cover multiple different content model types. `Interactable1Providing` covers any model that can be upvoted, downvoted and saved. `Post` and `Comment` models from tier 1 and above conform to this. `Interactable2Providing` is similar, but only tier 2 `Post` and `Comment` models conform to it.
+
+## Upgrading and stubs
+
+(This section discusses how upgrading works as of [this PR](https://github.com/mlemgroup/MlemMiddleware/pull/19), which hasn't been merged yet as of the time of writing. This system is subject to change).
+
+Each series of tiered models also has a "tier 0" of sorts, the name of which is suffixed with `-Stub` (for example, `PersonStub`). Stubs only store two properties - the `actorId` (unique identifier) of the model, and an `ApiClient`. Stubs can be "upgraded" into a higher-tier model using the `upgrade()` method. This method upgrades to the highest tier that is possible to achieve with just one API request. 
+
+All tiers of content model have this `upgrade()` method. If you want to upgrade all the way to the highest tier of model, you may need to call `upgrade()` again on the result of the first call. If it isn't able to upgrade any further, `upgrade()` returns `self`.
+
+## `AnyPost`, `AnyPerson` etc.
+
+`AnyPost` stores a single `wrappedValue: any Post` property. It has an `upgrade()` method that repeatedly calls `upgrade()` on its `wrappedValue` to upgrade it to the highest possible tier. This abstracts the upgrading logic away from the frontend. 
+
+In Mlem, there exists a `ContentLoader` SwiftUI View that upgrades the given content model as soon as it appears.
